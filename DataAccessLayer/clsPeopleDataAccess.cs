@@ -28,10 +28,10 @@ namespace DataAccessLayer
                 {
                     isFound = true;
 
-                    FirstName = (string)reader["FirstName"];
-                    SecondName = (string)reader["SecondName"];
-                    ThirdName = (string)reader["ThirdName"];
-                    LastName = (string)reader["LastName"];
+                    FirstName = reader["FirstName"] != DBNull.Value ? (string)reader["FirstName"] : "";
+                    SecondName = reader["SecondName"] != DBNull.Value ? (string)reader["SecondName"] : "";
+                    ThirdName = reader["ThirdName"] != DBNull.Value ? (string)reader["ThirdName"] : "";
+                    LastName = reader["LastName"] != DBNull.Value ? (string)reader["LastName"] : "";
                 }
                 else
                 {
@@ -66,10 +66,41 @@ namespace DataAccessLayer
 
             SqlCommand command = new SqlCommand(query, connection);
 
-            command.Parameters.AddWithValue("@FirstName", FirstName);
-            command.Parameters.AddWithValue("@SecondName", SecondName);
-            command.Parameters.AddWithValue("@ThirdName", ThirdName);
-            command.Parameters.AddWithValue("@LastName", LastName);
+            if (string.IsNullOrEmpty(FirstName))
+            {
+                command.Parameters.AddWithValue("@FirstName", DBNull.Value);
+            }
+            else
+            {
+                command.Parameters.AddWithValue("@FirstName", FirstName);
+            }
+
+            if (string.IsNullOrEmpty(SecondName))
+            {
+                command.Parameters.AddWithValue("@SecondName", DBNull.Value);
+            }
+            else
+            {
+                command.Parameters.AddWithValue("@SecondName", SecondName);
+            }
+
+            if (string.IsNullOrEmpty(ThirdName))
+            {
+                command.Parameters.AddWithValue("@ThirdName", DBNull.Value);
+            }
+            else
+            {
+                command.Parameters.AddWithValue("@ThirdName", ThirdName);
+            }
+
+            if (string.IsNullOrEmpty(LastName))
+            {
+                command.Parameters.AddWithValue("@LastName", DBNull.Value);
+            }
+            else
+            {
+                command.Parameters.AddWithValue("@LastName", LastName);
+            }
 
             try
             {
@@ -112,10 +143,42 @@ namespace DataAccessLayer
             SqlCommand command = new SqlCommand(query, connection);
 
             command.Parameters.AddWithValue("@PersonID", PersonID);
-            command.Parameters.AddWithValue("@FirstName", FirstName);
-            command.Parameters.AddWithValue("@SecondName", SecondName);
-            command.Parameters.AddWithValue("@ThirdName", ThirdName);
-            command.Parameters.AddWithValue("@LastName", LastName);
+
+            if (string.IsNullOrEmpty(FirstName))
+            {
+                command.Parameters.AddWithValue("@FirstName", DBNull.Value);
+            }
+            else
+            {
+                command.Parameters.AddWithValue("@FirstName", FirstName);
+            }
+
+            if (string.IsNullOrEmpty(SecondName))
+            {
+                command.Parameters.AddWithValue("@SecondName", DBNull.Value);
+            }
+            else
+            {
+                command.Parameters.AddWithValue("@SecondName", SecondName);
+            }
+
+            if (string.IsNullOrEmpty(ThirdName))
+            {
+                command.Parameters.AddWithValue("@ThirdName", DBNull.Value);
+            }
+            else
+            {
+                command.Parameters.AddWithValue("@ThirdName", ThirdName);
+            }
+
+            if (string.IsNullOrEmpty(LastName))
+            {
+                command.Parameters.AddWithValue("@LastName", DBNull.Value);
+            }
+            else
+            {
+                command.Parameters.AddWithValue("@LastName", LastName);
+            }
 
             try
             {
