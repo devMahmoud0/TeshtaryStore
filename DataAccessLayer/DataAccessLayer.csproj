@@ -41,9 +41,13 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="clsAddressesDataAccess.cs" />
+    <Compile Include="clsCountriesDataAccess.cs" />
+    <Compile Include="clsCustomersDataAccess.cs" />
     <Compile Include="clsDataAccessSettings.cs" />
     <Compile Include="clsPeopleDataAccess.cs" />
     <Compile Include="clsPhonesDataAccess.cs" />
+    <Compile Include="clsUsersDataAccess.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
