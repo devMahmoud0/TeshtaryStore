@@ -7,7 +7,7 @@ namespace DataAccessLayer
     public class clsUsersDataAccess
     {
         public static bool GetUserInfoByUserID(int UserID, ref int PersonID, ref string Email,  ref string UserName,
-            ref string PasswordHash, ref bool IsActive, ref DateTime CreatedAt, ref int CreatedByUser)
+            ref string PasswordHash, ref bool IsActive, ref DateTime CreatedAt, ref int? CreatedByUserID)
         {
             bool isFound = false;
 
@@ -29,12 +29,12 @@ namespace DataAccessLayer
                 {
                     isFound = true;
                     PersonID = (int)reader["PersonID"];
-                    Email = (string)reader["Email"];
+                    Email = reader["Email"] != DBNull.Value ? (string)reader["Email"] : "";
                     UserName = (string)reader["UserName"];
                     PasswordHash = (string)reader["PasswordHash"];
                     IsActive = (bool)reader["IsActive"];
                     CreatedAt = (DateTime)reader["CreatedAt"];
-                    CreatedByUser = (int)reader["CreatedByUser"];
+                    CreatedByUserID = reader["CreatedByUserID"] != DBNull.Value ? (int?)reader["CreatedByUserID"] : null;
                 }
                 else
                 {
@@ -56,7 +56,7 @@ namespace DataAccessLayer
         }
 
         public static bool GetUserInfoByPersonID(ref int UserID, int PersonID, ref string Email, ref string UserName,
-            ref string PasswordHash, ref bool IsActive, ref DateTime CreatedAt, ref int CreatedByUser)
+            ref string PasswordHash, ref bool IsActive, ref DateTime CreatedAt, ref int? CreatedByUserID)
         {
             bool isFound = false;
 
@@ -78,12 +78,12 @@ namespace DataAccessLayer
                 {
                     isFound = true;
                     UserID = (int)reader["UserID"];
-                    Email = (string)reader["Email"];
+                    Email = reader["Email"] != DBNull.Value ? (string)reader["Email"] : "";
                     UserName = (string)reader["UserName"];
                     PasswordHash = (string)reader["PasswordHash"];
                     IsActive = (bool)reader["IsActive"];
                     CreatedAt = (DateTime)reader["CreatedAt"];
-                    CreatedByUser = (int)reader["CreatedByUser"];
+                    CreatedByUserID = reader["CreatedByUserID"] != DBNull.Value ? (int?)reader["CreatedByUserID"] : null;
                 }
                 else
                 {
@@ -105,7 +105,7 @@ namespace DataAccessLayer
         }
 
         public static bool GetUserInfoByUserNameAndPassword(ref int UserID, ref int PersonID, ref string Email, string UserName,
-            string PasswordHash, ref bool IsActive, ref DateTime CreatedAt, ref int CreatedByUser)
+            string PasswordHash, ref bool IsActive, ref DateTime CreatedAt, ref int? CreatedByUserID)
         {
             bool isFound = false;
 
@@ -129,10 +129,10 @@ namespace DataAccessLayer
                     isFound = true;
                     UserID = (int)reader["UserID"];
                     PersonID = (int)reader["PersonID"];
-                    Email = (string)reader["Email"];
+                    Email = reader["Email"] != DBNull.Value ? (string)reader["Email"] : "";
                     IsActive = (bool)reader["IsActive"];
                     CreatedAt = (DateTime)reader["CreatedAt"];
-                    CreatedByUser = (int)reader["CreatedByUser"];
+                    CreatedByUserID = reader["CreatedByUserID"] != DBNull.Value ? (int?)reader["CreatedByUserID"] : null;
                 }
                 else
                 {
@@ -153,25 +153,33 @@ namespace DataAccessLayer
             return isFound;
         }
 
-        public static int AddNewUser(int PersonID, string Email, string UserName, string PasswordHash, bool IsActive, DateTime CreatedAt, int CreatedByUser)
+        public static int AddNewUser(int PersonID, string Email, string UserName, string PasswordHash, bool IsActive, DateTime CreatedAt, int? CreatedByUserID)
         {
             int UserID = -1;
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"INSERT INTO Users (PersonID, Email, UserName, PasswordHash, IsActive, CreatedAt, CreatedByUser)
-                                VALUES (@PersonID, @Email, @UserName, @PasswordHash, @IsActive, @CreatedAt, @CreatedByUser);
+            string query = @"INSERT INTO Users (PersonID, Email, UserName, PasswordHash, IsActive, CreatedAt, CreatedByUserID)
+                                VALUES (@PersonID, @Email, @UserName, @PasswordHash, @IsActive, @CreatedAt, @CreatedByUserID);
                                 SELECT SCOPE_IDENTITY();";
 
             SqlCommand command = new SqlCommand(query, connection);
 
             command.Parameters.AddWithValue("@PersonID", PersonID);
-            command.Parameters.AddWithValue("@Email", Email);
+
+            if (string.IsNullOrEmpty(Email))
+            {
+                command.Parameters.AddWithValue("@Email", DBNull.Value);
+            }
+            else
+            {
+                command.Parameters.AddWithValue("@Email", Email);
+            }
             command.Parameters.AddWithValue("@UserName", UserName);
             command.Parameters.AddWithValue("@PasswordHash", PasswordHash);
             command.Parameters.AddWithValue("@IsActive", IsActive);
             command.Parameters.AddWithValue("@CreatedAt", CreatedAt);
-            command.Parameters.AddWithValue("@CreatedByUser", CreatedByUser);
+            command.Parameters.AddWithValue("@CreatedByUserID", CreatedByUserID);
 
             try
             {
@@ -214,7 +222,14 @@ namespace DataAccessLayer
 
             command.Parameters.AddWithValue("@UserID", UserID);
             command.Parameters.AddWithValue("@PersonID", PersonID);
-            command.Parameters.AddWithValue("@Email", Email);
+            if (string.IsNullOrEmpty(Email))
+            {
+                command.Parameters.AddWithValue("@Email", DBNull.Value);
+            }
+            else
+            {
+                command.Parameters.AddWithValue("@Email", Email);
+            }
             command.Parameters.AddWithValue("@UserName", UserName);
             command.Parameters.AddWithValue("@PasswordHash", PasswordHash);
             command.Parameters.AddWithValue("@IsActive", IsActive);
