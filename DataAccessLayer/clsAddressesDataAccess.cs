@@ -37,10 +37,10 @@ namespace DataAccessLayer
                     StateOrProvince = (string)reader["StateOrProvince"];
                     City = (string)reader["City"];
                     Street = (string)reader["Street"];
-                    BuildingNumber = (string)reader["BuildingNumber"];
-                    ApartmentNumber = (string)reader["ApartmentNumber"];
-                    PostalCode = (string)reader["PostalCode"];
-                    AddressDetails = (string)reader["AddressDetails"];
+                    BuildingNumber = reader["BuildingNumber"] != DBNull.Value ? (string)reader["BuildingNumber"] : "";
+                    ApartmentNumber = reader["ApartmentNumber"] != DBNull.Value ? (string)reader["ApartmentNumber"] : "";
+                    PostalCode = reader["PostalCode"] != DBNull.Value ? (string)reader["PostalCode"] : "";
+                    AddressDetails = reader["AddressDetails"] != DBNull.Value ? (string)reader["AddressDetails"] : "";
                     IsDefault = (bool)reader["IsDefault"];
                     CreatedAt = (DateTime)reader["CreatedAt"];
                 }
@@ -88,10 +88,43 @@ namespace DataAccessLayer
             command.Parameters.AddWithValue("@StateOrProvince", StateOrProvince);
             command.Parameters.AddWithValue("@City", City);
             command.Parameters.AddWithValue("@Street", Street);
-            command.Parameters.AddWithValue("@BuildingNumber", BuildingNumber);
-            command.Parameters.AddWithValue("@ApartmentNumber", ApartmentNumber);
-            command.Parameters.AddWithValue("@PostalCode", PostalCode);
-            command.Parameters.AddWithValue("@AddressDetails", AddressDetails);
+
+            if (string.IsNullOrEmpty(BuildingNumber))
+            {
+                command.Parameters.AddWithValue("@BuildingNumber", DBNull.Value);
+            }
+            else
+            {
+                command.Parameters.AddWithValue("@BuildingNumber", BuildingNumber);
+            }
+
+            if (string.IsNullOrEmpty(ApartmentNumber))
+            {
+                command.Parameters.AddWithValue("@ApartmentNumber", DBNull.Value);
+            }
+            else
+            {
+                command.Parameters.AddWithValue("@ApartmentNumber", ApartmentNumber);
+            }
+
+            if (string.IsNullOrEmpty(PostalCode))
+            {
+                command.Parameters.AddWithValue("@PostalCode", DBNull.Value);
+            }
+            else
+            {
+                command.Parameters.AddWithValue("@PostalCode", PostalCode);
+            }
+
+            if (string.IsNullOrEmpty(AddressDetails))
+            {
+                command.Parameters.AddWithValue("@AddressDetails", DBNull.Value);
+            }
+            else
+            {
+                command.Parameters.AddWithValue("@AddressDetails", AddressDetails);
+            }
+
             command.Parameters.AddWithValue("@IsDefault", IsDefault);
             command.Parameters.AddWithValue("@CreatedAt", CreatedAt);
 
@@ -155,10 +188,43 @@ namespace DataAccessLayer
             command.Parameters.AddWithValue("@StateOrProvince", StateOrProvince);
             command.Parameters.AddWithValue("@City", City);
             command.Parameters.AddWithValue("@Street", Street);
-            command.Parameters.AddWithValue("@BuildingNumber", BuildingNumber);
-            command.Parameters.AddWithValue("@ApartmentNumber", ApartmentNumber);
-            command.Parameters.AddWithValue("@PostalCode", PostalCode);
-            command.Parameters.AddWithValue("@AddressDetails", AddressDetails);
+
+            if (string.IsNullOrEmpty(BuildingNumber))
+            {
+                command.Parameters.AddWithValue("@BuildingNumber", DBNull.Value);
+            }
+            else
+            {
+                command.Parameters.AddWithValue("@BuildingNumber", BuildingNumber);
+            }
+
+            if (string.IsNullOrEmpty(ApartmentNumber))
+            {
+                command.Parameters.AddWithValue("@ApartmentNumber", DBNull.Value);
+            }
+            else
+            {
+                command.Parameters.AddWithValue("@ApartmentNumber", ApartmentNumber);
+            }
+
+            if (string.IsNullOrEmpty(PostalCode))
+            {
+                command.Parameters.AddWithValue("@PostalCode", DBNull.Value);
+            }
+            else
+            {
+                command.Parameters.AddWithValue("@PostalCode", PostalCode);
+            }
+
+            if (string.IsNullOrEmpty(AddressDetails))
+            {
+                command.Parameters.AddWithValue("@AddressDetails", DBNull.Value);
+            }
+            else
+            {
+                command.Parameters.AddWithValue("@AddressDetails", AddressDetails);
+            }
+
             command.Parameters.AddWithValue("@IsDefault", IsDefault);
 
             try
@@ -211,13 +277,17 @@ namespace DataAccessLayer
             return (rowsAffected > 0);
         }
 
-        public static bool SetDefaultAddress(int AddressID)
+        public static bool SetDefaultAddress(int AddressID, int CustomerID)
         {
             int rowsAffected = 0;
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
             string query = @"UPDATE Addresses
+                            SET IsDefault = 0
+                            WHERE CustomerID = @CustomerID AND IsDefault = 1;
+
+                            UPDATE Addresses
                             SET IsDefault = 1
                             WHERE AddressID = @AddressID;";
 
@@ -225,6 +295,7 @@ namespace DataAccessLayer
             SqlCommand command = new SqlCommand(query, connection);
 
             command.Parameters.AddWithValue("@AddressID", AddressID);
+            command.Parameters.AddWithValue("@CustomerID", CustomerID);
 
             try
             {
@@ -309,10 +380,11 @@ namespace DataAccessLayer
                     StateOrProvince = (string)reader["StateOrProvince"];
                     City = (string)reader["City"];
                     Street = (string)reader["Street"];
-                    BuildingNumber = (string)reader["BuildingNumber"];
-                    ApartmentNumber = (string)reader["ApartmentNumber"];
-                    PostalCode = (string)reader["PostalCode"];
-                    AddressDetails = (string)reader["AddressDetails"];
+                    BuildingNumber = reader["BuildingNumber"] != DBNull.Value ? (string)reader["BuildingNumber"] : "";
+                    ApartmentNumber = reader["ApartmentNumber"] != DBNull.Value ? (string)reader["ApartmentNumber"] : "";
+                    PostalCode = reader["PostalCode"] != DBNull.Value ? (string)reader["PostalCode"] : "";
+                    AddressDetails = reader["AddressDetails"] != DBNull.Value ? (string)reader["AddressDetails"] : "";
+                    IsDefault = (bool)reader["IsDefault"];
                     CreatedAt = (DateTime)reader["CreatedAt"];
                 }
                 else
