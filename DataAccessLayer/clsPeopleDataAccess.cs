@@ -84,8 +84,8 @@ namespace DataAccessLayer
             }
             catch(Exception ex)
             {
+                PersonID = -1;
                 // console.WriteLine("Error: " + ex.Message);
-
             }
             finally
             {
