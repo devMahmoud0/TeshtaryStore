@@ -31,19 +31,24 @@ An e-commerce project built with a 3-tier architecture.
 
 ### Latest Update
 
-- Designed the database ERD.
-- Started working on the Data Access Layer.
-- Set up the `TeshtaryStore` solution with three projects.
-- Added data access classes for People, Phones, Users, Customers, Countries and Addresses, plus a data access settings class.
+- Completed data access for Carts, Orders, Payments and OrderAddresses.
 
 **In progress / next:**
 
 - Data Access Layer (currently in development)
 
+### Update 1
+
+- Designed the database ERD.
+- Started working on the Data Access Layer.
+- Set up the `TeshtaryStore` solution with three projects.
+- Added data access classes for People, Phones, Users, Customers, Countries and Addresses, plus a data access settings class.
+
 ### Changelog
 
 | Update | Changes |
 |--------|---------|
+| 2 | Data access for Carts, Orders, Payments and OrderAddresses |
 | 1 | Database ERD; set up the 3-project solution; started the Data Access Layer |
 
 ---
