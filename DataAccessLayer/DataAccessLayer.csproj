@@ -42,9 +42,13 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="clsAddressesDataAccess.cs" />
+    <Compile Include="clsCartsDataAccess.cs" />
     <Compile Include="clsCountriesDataAccess.cs" />
     <Compile Include="clsCustomersDataAccess.cs" />
     <Compile Include="clsDataAccessSettings.cs" />
+    <Compile Include="clsOrderAddresses.cs" />
+    <Compile Include="clsOrdersDataAccess.cs" />
+    <Compile Include="clsPaymentsDataAccess.cs" />
     <Compile Include="clsPeopleDataAccess.cs" />
     <Compile Include="clsPhonesDataAccess.cs" />
     <Compile Include="clsUsersDataAccess.cs" />
