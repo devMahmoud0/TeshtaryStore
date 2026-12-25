@@ -367,7 +367,7 @@ namespace DataAccessLayer
             string query = @"UPDATE Carts
                             SET Status = 3,
                                 UpdatedAt = @UpdatedAt
-                            WHERE CartID = @CartID;";
+                            WHERE CartID = @CartID AND Status = 1;";
 
             SqlCommand command = new SqlCommand(query, connection);
             command.Parameters.AddWithValue("@CartID", CartID);
@@ -400,7 +400,7 @@ namespace DataAccessLayer
             string query = @"UPDATE Carts
                             SET Status = 2,
                                 UpdatedAt = @UpdatedAt
-                            WHERE CartID = @CartID;";
+                            WHERE CartID = @CartID AND Status = 1;";
 
             SqlCommand command = new SqlCommand(query, connection);
 

@@ -146,21 +146,20 @@ namespace DataAccessLayer
             return OrderID;
         }
 
-        public static bool UpdateOrder(int OrderID, int CustomerID, byte Status, decimal TotalAmount)
+        public static bool UpdateOrder(int OrderID, int CustomerID, decimal TotalAmount)
         {
             int rowsAffected = 0;
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
             string query = @"UPDATE Orders 
-                             SET CustomerID = @CustomerID, Status = @Status, TotalAmount = @TotalAmount 
+                             SET CustomerID = @CustomerID, TotalAmount = @TotalAmount 
                              WHERE OrderID = @OrderID";
 
             SqlCommand command = new SqlCommand(query, connection);
 
             command.Parameters.AddWithValue("@OrderID", OrderID);
             command.Parameters.AddWithValue("@CustomerID", CustomerID);
-            command.Parameters.AddWithValue("@Status", Status);
             command.Parameters.AddWithValue("@TotalAmount", TotalAmount);
 
             try
@@ -213,6 +212,7 @@ namespace DataAccessLayer
             return (rowsAffected > 0);
         }
 
+        // For admins only, as it bypasses transition rules.
         public static bool UpdateOrderStatus(int OrderID, byte Status)
         {
             int rowsAffected = 0;

@@ -259,7 +259,7 @@ namespace DataAccessLayer
 
             string query = @"UPDATE Payments
                              SET Status = 2, PaidAt = GETDATE()
-                             WHERE PaymentID = @PaymentID";
+                             WHERE PaymentID = @PaymentID AND Status = 1";
 
             SqlCommand command = new SqlCommand(query, connection);
 
