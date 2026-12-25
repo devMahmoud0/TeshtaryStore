@@ -4,7 +4,7 @@ using System.Data.SqlClient;
 
 namespace DataAccessLayer
 {
-    public class clsOrderAddresses
+    public class clsOrderAddressesDataAccess
     {
         // This class is treated as a snapshot of the address; consequently, its data cannot be modified.
 

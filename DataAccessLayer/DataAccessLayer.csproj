@@ -46,7 +46,7 @@
     <Compile Include="clsCountriesDataAccess.cs" />
     <Compile Include="clsCustomersDataAccess.cs" />
     <Compile Include="clsDataAccessSettings.cs" />
-    <Compile Include="clsOrderAddresses.cs" />
+    <Compile Include="clsOrderAddressesDataAccess.cs" />
     <Compile Include="clsOrdersDataAccess.cs" />
     <Compile Include="clsPaymentsDataAccess.cs" />
     <Compile Include="clsPeopleDataAccess.cs" />
