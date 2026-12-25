@@ -166,15 +166,7 @@ namespace DataAccessLayer
             SqlCommand command = new SqlCommand(query, connection);
 
             command.Parameters.AddWithValue("@PersonID", PersonID);
-
-            if (string.IsNullOrEmpty(Email))
-            {
-                command.Parameters.AddWithValue("@Email", DBNull.Value);
-            }
-            else
-            {
-                command.Parameters.AddWithValue("@Email", Email);
-            }
+            command.Parameters.AddWithValue("@Email", string.IsNullOrWhiteSpace(Email) ? (object)DBNull.Value : Email);
             command.Parameters.AddWithValue("@UserName", UserName);
             command.Parameters.AddWithValue("@PasswordHash", PasswordHash);
             command.Parameters.AddWithValue("@IsActive", IsActive);
@@ -222,14 +214,7 @@ namespace DataAccessLayer
 
             command.Parameters.AddWithValue("@UserID", UserID);
             command.Parameters.AddWithValue("@PersonID", PersonID);
-            if (string.IsNullOrEmpty(Email))
-            {
-                command.Parameters.AddWithValue("@Email", DBNull.Value);
-            }
-            else
-            {
-                command.Parameters.AddWithValue("@Email", Email);
-            }
+            command.Parameters.AddWithValue("@Email", string.IsNullOrWhiteSpace(Email) ? (object)DBNull.Value : Email);
             command.Parameters.AddWithValue("@UserName", UserName);
             command.Parameters.AddWithValue("@PasswordHash", PasswordHash);
             command.Parameters.AddWithValue("@IsActive", IsActive);

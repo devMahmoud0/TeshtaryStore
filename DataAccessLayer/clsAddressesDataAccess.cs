@@ -88,43 +88,10 @@ namespace DataAccessLayer
             command.Parameters.AddWithValue("@StateOrProvince", StateOrProvince);
             command.Parameters.AddWithValue("@City", City);
             command.Parameters.AddWithValue("@Street", Street);
-
-            if (string.IsNullOrEmpty(BuildingNumber))
-            {
-                command.Parameters.AddWithValue("@BuildingNumber", DBNull.Value);
-            }
-            else
-            {
-                command.Parameters.AddWithValue("@BuildingNumber", BuildingNumber);
-            }
-
-            if (string.IsNullOrEmpty(ApartmentNumber))
-            {
-                command.Parameters.AddWithValue("@ApartmentNumber", DBNull.Value);
-            }
-            else
-            {
-                command.Parameters.AddWithValue("@ApartmentNumber", ApartmentNumber);
-            }
-
-            if (string.IsNullOrEmpty(PostalCode))
-            {
-                command.Parameters.AddWithValue("@PostalCode", DBNull.Value);
-            }
-            else
-            {
-                command.Parameters.AddWithValue("@PostalCode", PostalCode);
-            }
-
-            if (string.IsNullOrEmpty(AddressDetails))
-            {
-                command.Parameters.AddWithValue("@AddressDetails", DBNull.Value);
-            }
-            else
-            {
-                command.Parameters.AddWithValue("@AddressDetails", AddressDetails);
-            }
-
+            command.Parameters.AddWithValue("@BuildingNumber", string.IsNullOrWhiteSpace(BuildingNumber) ? (object)DBNull.Value : BuildingNumber);
+            command.Parameters.AddWithValue("@ApartmentNumber", string.IsNullOrWhiteSpace(ApartmentNumber) ? (object)DBNull.Value : ApartmentNumber);
+            command.Parameters.AddWithValue("@PostalCode", string.IsNullOrWhiteSpace(PostalCode) ? (object)DBNull.Value : PostalCode);
+            command.Parameters.AddWithValue("@AddressDetails", string.IsNullOrWhiteSpace(AddressDetails) ? (object)DBNull.Value : AddressDetails);
             command.Parameters.AddWithValue("@IsDefault", IsDefault);
             command.Parameters.AddWithValue("@CreatedAt", CreatedAt);
 
@@ -188,43 +155,10 @@ namespace DataAccessLayer
             command.Parameters.AddWithValue("@StateOrProvince", StateOrProvince);
             command.Parameters.AddWithValue("@City", City);
             command.Parameters.AddWithValue("@Street", Street);
-
-            if (string.IsNullOrEmpty(BuildingNumber))
-            {
-                command.Parameters.AddWithValue("@BuildingNumber", DBNull.Value);
-            }
-            else
-            {
-                command.Parameters.AddWithValue("@BuildingNumber", BuildingNumber);
-            }
-
-            if (string.IsNullOrEmpty(ApartmentNumber))
-            {
-                command.Parameters.AddWithValue("@ApartmentNumber", DBNull.Value);
-            }
-            else
-            {
-                command.Parameters.AddWithValue("@ApartmentNumber", ApartmentNumber);
-            }
-
-            if (string.IsNullOrEmpty(PostalCode))
-            {
-                command.Parameters.AddWithValue("@PostalCode", DBNull.Value);
-            }
-            else
-            {
-                command.Parameters.AddWithValue("@PostalCode", PostalCode);
-            }
-
-            if (string.IsNullOrEmpty(AddressDetails))
-            {
-                command.Parameters.AddWithValue("@AddressDetails", DBNull.Value);
-            }
-            else
-            {
-                command.Parameters.AddWithValue("@AddressDetails", AddressDetails);
-            }
-
+            command.Parameters.AddWithValue("@BuildingNumber", string.IsNullOrWhiteSpace(BuildingNumber) ? (object)DBNull.Value : BuildingNumber);
+            command.Parameters.AddWithValue("@ApartmentNumber", string.IsNullOrWhiteSpace(ApartmentNumber) ? (object)DBNull.Value : ApartmentNumber);
+            command.Parameters.AddWithValue("@PostalCode", string.IsNullOrWhiteSpace(PostalCode) ? (object)DBNull.Value : PostalCode);
+            command.Parameters.AddWithValue("@AddressDetails", string.IsNullOrWhiteSpace(AddressDetails) ? (object)DBNull.Value : AddressDetails);
             command.Parameters.AddWithValue("@IsDefault", IsDefault);
 
             try

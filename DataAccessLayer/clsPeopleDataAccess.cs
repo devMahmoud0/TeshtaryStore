@@ -66,41 +66,10 @@ namespace DataAccessLayer
 
             SqlCommand command = new SqlCommand(query, connection);
 
-            if (string.IsNullOrEmpty(FirstName))
-            {
-                command.Parameters.AddWithValue("@FirstName", DBNull.Value);
-            }
-            else
-            {
-                command.Parameters.AddWithValue("@FirstName", FirstName);
-            }
-
-            if (string.IsNullOrEmpty(SecondName))
-            {
-                command.Parameters.AddWithValue("@SecondName", DBNull.Value);
-            }
-            else
-            {
-                command.Parameters.AddWithValue("@SecondName", SecondName);
-            }
-
-            if (string.IsNullOrEmpty(ThirdName))
-            {
-                command.Parameters.AddWithValue("@ThirdName", DBNull.Value);
-            }
-            else
-            {
-                command.Parameters.AddWithValue("@ThirdName", ThirdName);
-            }
-
-            if (string.IsNullOrEmpty(LastName))
-            {
-                command.Parameters.AddWithValue("@LastName", DBNull.Value);
-            }
-            else
-            {
-                command.Parameters.AddWithValue("@LastName", LastName);
-            }
+            command.Parameters.AddWithValue("@FirstName", string.IsNullOrWhiteSpace(FirstName) ? (object)DBNull.Value : FirstName);
+            command.Parameters.AddWithValue("@SecondName", string.IsNullOrWhiteSpace(SecondName) ? (object)DBNull.Value : SecondName);
+            command.Parameters.AddWithValue("@ThirdName", string.IsNullOrWhiteSpace(ThirdName) ? (object)DBNull.Value : ThirdName);
+            command.Parameters.AddWithValue("@LastName", string.IsNullOrWhiteSpace(LastName) ? (object)DBNull.Value : LastName);
 
             try
             {
@@ -143,42 +112,10 @@ namespace DataAccessLayer
             SqlCommand command = new SqlCommand(query, connection);
 
             command.Parameters.AddWithValue("@PersonID", PersonID);
-
-            if (string.IsNullOrEmpty(FirstName))
-            {
-                command.Parameters.AddWithValue("@FirstName", DBNull.Value);
-            }
-            else
-            {
-                command.Parameters.AddWithValue("@FirstName", FirstName);
-            }
-
-            if (string.IsNullOrEmpty(SecondName))
-            {
-                command.Parameters.AddWithValue("@SecondName", DBNull.Value);
-            }
-            else
-            {
-                command.Parameters.AddWithValue("@SecondName", SecondName);
-            }
-
-            if (string.IsNullOrEmpty(ThirdName))
-            {
-                command.Parameters.AddWithValue("@ThirdName", DBNull.Value);
-            }
-            else
-            {
-                command.Parameters.AddWithValue("@ThirdName", ThirdName);
-            }
-
-            if (string.IsNullOrEmpty(LastName))
-            {
-                command.Parameters.AddWithValue("@LastName", DBNull.Value);
-            }
-            else
-            {
-                command.Parameters.AddWithValue("@LastName", LastName);
-            }
+            command.Parameters.AddWithValue("@FirstName", string.IsNullOrWhiteSpace(FirstName) ? (object)DBNull.Value : FirstName);
+            command.Parameters.AddWithValue("@SecondName", string.IsNullOrWhiteSpace(SecondName) ? (object)DBNull.Value : SecondName);
+            command.Parameters.AddWithValue("@ThirdName", string.IsNullOrWhiteSpace(ThirdName) ? (object)DBNull.Value : ThirdName);
+            command.Parameters.AddWithValue("@LastName", string.IsNullOrWhiteSpace(LastName) ? (object)DBNull.Value : LastName);
 
             try
             {
